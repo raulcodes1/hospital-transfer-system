@@ -1,0 +1,117 @@
+.root-pane {
+    -fx-background-color: #f5f7fa;
+    -fx-font-family: "Segoe UI", sans-serif;
+    -fx-font-size: 13px;
+}
+
+.header {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #e0e0e0;
+    -fx-border-width: 0 0 1 0;
+}
+
+.title {
+    -fx-text-fill: #1565c0;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.info-label {
+    -fx-text-fill: #546e7a;
+}
+
+.status-label {
+    -fx-text-fill: #2e7d32;
+    -fx-font-weight: bold;
+}
+
+.section-title {
+    -fx-text-fill: #b8c5dc;
+    -fx-font-weight: bold;
+}
+
+.map-info-overlay {
+    -fx-background-color: transparent;
+}
+
+.map-guide-label {
+    -fx-background-color: rgba(255, 255, 255, 0.94);
+    -fx-text-fill: #1565c0;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 10 14;
+    -fx-background-radius: 8;
+    -fx-border-color: #1976d2;
+    -fx-border-radius: 8;
+    -fx-border-width: 2;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 8, 0, 0, 2);
+}
+
+.map-status-label {
+    -fx-background-color: rgba(255, 255, 255, 0.92);
+    -fx-text-fill: #1b5e20;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 8 12;
+    -fx-background-radius: 6;
+}
+
+.map-hint-label {
+    -fx-background-color: rgba(255, 255, 255, 0.88);
+    -fx-text-fill: #455a64;
+    -fx-font-size: 11px;
+    -fx-padding: 6 12;
+    -fx-background-radius: 6;
+}
+
+.hint-label {
+    -fx-text-fill: #ff8a80;
+    -fx-font-size: 11px;
+}
+
+.form-panel, .list-panel, .map-panel {
+    -fx-background-color: #12182a;
+}
+
+.label {
+    -fx-text-fill: #c5d0e6;
+}
+
+.text-field, .combo-box, .list-view {
+    -fx-background-color: #1a2238;
+    -fx-text-fill: #e8edf7;
+    -fx-border-color: #334060;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+}
+
+.button {
+    -fx-background-color: #2a3f6b;
+    -fx-text-fill: white;
+    -fx-background-radius: 4;
+    -fx-padding: 8 14;
+}
+
+.button:hover {
+    -fx-background-color: #3a5490;
+}
+
+.primary-button {
+    -fx-background-color: #1565c0;
+}
+
+.primary-button:hover {
+    -fx-background-color: #1976d2;
+}
+
+.list-view {
+    -fx-control-inner-background: #1a2238;
+}
+
+.slider .track {
+    -fx-background-color: #334060;
+}
+
+.slider .thumb {
+    -fx-background-color: #64b5f6;
+}

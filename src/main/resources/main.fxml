@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.web.WebView?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.hospitaltransfersystem.ui.TransferController"
+            styleClass="root-pane"
+            prefWidth="1400" prefHeight="860">
+
+    <top>
+        <VBox spacing="6" styleClass="header">
+            <padding>
+                <Insets top="10" right="16" bottom="8" left="16"/>
+            </padding>
+            <Label text="İstanbul Acil Hasta Transfer Sistemi" styleClass="title"/>
+            <HBox spacing="20" alignment="CENTER_LEFT">
+                <Label fx:id="lblGraphInfo" styleClass="info-label"/>
+                <Label fx:id="lblBestHospital" styleClass="info-label"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="6" styleClass="map-panel" VBox.vgrow="ALWAYS">
+            <padding>
+                <Insets top="4" right="12" bottom="8" left="12"/>
+            </padding>
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <Label text="Trafik:"/>
+                <Slider fx:id="sliderTraffic" min="0.5" max="3.0" value="1.0" prefWidth="140"/>
+                <Label fx:id="lblTraffic" text="1.0x"/>
+            </HBox>
+            <StackPane VBox.vgrow="ALWAYS" minHeight="480">
+                <WebView fx:id="mapView" prefHeight="500"/>
+                <VBox spacing="6" styleClass="map-info-overlay" StackPane.alignment="BOTTOM_LEFT"
+                      maxWidth="340" mouseTransparent="true">
+                    <padding>
+                        <Insets bottom="12" left="12"/>
+                    </padding>
+                    <Label fx:id="lblMapGuide" wrapText="true" styleClass="map-guide-label"/>
+                    <Label fx:id="lblStatus" wrapText="true" styleClass="map-status-label" text="Hazır"/>
+                    <Label fx:id="lblSelectedLocation" wrapText="true" styleClass="map-hint-label"
+                           text="Ev: Haritada bir noktaya tıklayın"/>
+                </VBox>
+            </StackPane>
+        </VBox>
+    </center>
+
+    <left>
+        <ScrollPane fitToWidth="true" styleClass="form-panel" prefWidth="280">
+            <VBox spacing="8" styleClass="form-panel">
+                <padding>
+                    <Insets top="8" right="10" bottom="12" left="14"/>
+                </padding>
+                <Label text="1 — Haritada ev seçin" styleClass="section-title"/>
+                <Label text="Kırmızı daire = hasta evi. Mavi H = hastane." wrapText="true" styleClass="hint-label"/>
+                <Separator/>
+                <Label text="2 — Hasta durumu" styleClass="section-title"/>
+                <Label text="Hasta Adı"/>
+                <TextField fx:id="tfPatientName" promptText="Ad Soyad"/>
+                <Label text="Yaş"/>
+                <TextField fx:id="tfAge" promptText="Örn: 45"/>
+                <Label text="Aciliyet"/>
+                <ComboBox fx:id="cbUrgency" prefWidth="240"/>
+                <Label text="Uzmanlık"/>
+                <ComboBox fx:id="cbSpecialty" prefWidth="240"/>
+                <Label text="Kan Grubu"/>
+                <ComboBox fx:id="cbBloodType" prefWidth="240"/>
+                <Label text="Durum / Tanı"/>
+                <TextField fx:id="tfCondition" promptText="Örn: Kalp krizi"/>
+                <Separator/>
+                <Label text="3 — Ambulans" styleClass="section-title"/>
+                <Button text="🚑 Ambulans Çağır" onAction="#onCallAmbulance"
+                        styleClass="primary-button" maxWidth="Infinity"/>
+                <Button text="Transferi Tamamla" onAction="#onCompleteFirst" maxWidth="Infinity"/>
+            </VBox>
+        </ScrollPane>
+    </left>
+
+    <right>
+        <VBox spacing="8" styleClass="list-panel" prefWidth="320">
+            <padding>
+                <Insets top="8" right="14" bottom="12" left="10"/>
+            </padding>
+            <Label text="Yakın Ambulans İstasyonu" styleClass="section-title"/>
+            <Label fx:id="lblSourceHospital" wrapText="true" styleClass="info-label"
+                   text="Ev seçilince en yakın hastane atanır"/>
+            <Label text="Uygun Hastaneler" styleClass="section-title"/>
+            <Label text="İlçe ve puan ile sıralı" styleClass="hint-label"/>
+            <ListView fx:id="lvRecommended" prefHeight="220" VBox.vgrow="ALWAYS"/>
+            <Label text="Aktif Ambulans" styleClass="section-title"/>
+            <ListView fx:id="lvActive" prefHeight="80"/>
+            <Label text="Tamamlanan Transferler" styleClass="section-title"/>
+            <ListView fx:id="lvCompleted" prefHeight="100"/>
+        </VBox>
+    </right>
+</BorderPane>
