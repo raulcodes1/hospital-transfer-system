@@ -4,63 +4,29 @@ import com.example.hospitaltransfersystem.model.*;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Ambulans transfer rotası planlayıcı.
- *
- * Rota: Ambulans konumu → Hasta evi (pickup) → Dijkstra ile hastane ağı → Hedef hastane
- */
 public class RoutePlanner {
 
-    private static final int INTERPOLATION_STEPS = 12;
+    private static final int INTERPOLATION_STEPS = 40;
 
-    private final DijkstraAlgorithm dijkstra;
-
-    public RoutePlanner(DijkstraAlgorithm dijkstra) {
-        this.dijkstra = dijkstra;
-    }
-
-    public RouteResult planRoute(TransferUnit unit, Patient patient, Hospital destination) {
-        Hospital ambulanceStart = unit.getCurrentLocation();
+    public RouteResult planNearestRoute(TransferUnit unit, Patient patient, Hospital destination) {
+        double ambLat = unit.getCurrentLat();
+        double ambLon = unit.getCurrentLon();
         double homeLat = patient.getHomeLatitude();
         double homeLon = patient.getHomeLongitude();
-
-        dijkstra.compute(patient.getSourceHospital());
-        List<Hospital> hospitalPath = dijkstra.pathTo(destination);
-        if (hospitalPath.isEmpty()) {
-            hospitalPath = List.of(patient.getSourceHospital(), destination);
-        }
 
         List<GeoPoint> waypoints = new ArrayList<>();
         double totalKm = 0.0;
 
-        // 1. Ambulans başlangıç
-        waypoints.add(GeoPoint.ambulance(
-                unit.getPlateNumber(),
-                ambulanceStart.getLatitude(),
-                ambulanceStart.getLongitude()));
+        waypoints.add(GeoPoint.ambulance(unit.getPlateNumber(), ambLat, ambLon));
 
-        // 2. Ambulans → Hasta evi
-        totalKm += addInterpolated(waypoints,
-                ambulanceStart.getLatitude(), ambulanceStart.getLongitude(),
-                homeLat, homeLon);
+        totalKm += addInterpolated(waypoints, ambLat, ambLon, homeLat, homeLon);
         waypoints.add(GeoPoint.patientHome(patient.getName() + " — Ev", homeLat, homeLon));
 
-        // 3. Hasta evi → Dijkstra rotası
-        Hospital prev = ambulanceStart;
-        double prevLat = homeLat, prevLon = homeLon;
+        totalKm += addInterpolated(waypoints, homeLat, homeLon,
+                destination.getLatitude(), destination.getLongitude());
+        waypoints.add(GeoPoint.fromHospital(destination));
 
-        for (int i = 0; i < hospitalPath.size(); i++) {
-            Hospital h = hospitalPath.get(i);
-            if (i == 0 && h.equals(ambulanceStart)) continue;
-
-            totalKm += addInterpolated(waypoints, prevLat, prevLon, h.getLatitude(), h.getLongitude());
-            waypoints.add(GeoPoint.fromHospital(h));
-            prevLat = h.getLatitude();
-            prevLon = h.getLongitude();
-            prev = h;
-        }
-
-        return new RouteResult(waypoints, totalKm, hospitalPath);
+        return new RouteResult(waypoints, totalKm);
     }
 
     private double addInterpolated(List<GeoPoint> waypoints,
@@ -73,6 +39,5 @@ public class RoutePlanner {
         return GeoUtils.roadDistanceKm(lat1, lon1, lat2, lon2);
     }
 
-    public record RouteResult(List<GeoPoint> waypoints, double totalDistanceKm,
-                              List<Hospital> hospitalPath) {}
+    public record RouteResult(List<GeoPoint> waypoints, double totalDistanceKm) {}
 }

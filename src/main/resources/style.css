@@ -1,117 +1,156 @@
 .root-pane {
-    -fx-background-color: #f5f7fa;
+    -fx-background-color: #1a1d24;
     -fx-font-family: "Segoe UI", sans-serif;
     -fx-font-size: 13px;
 }
 
 .header {
-    -fx-background-color: #ffffff;
-    -fx-border-color: #e0e0e0;
+    -fx-background-color: #0f1218;
+    -fx-border-color: #2a3142;
     -fx-border-width: 0 0 1 0;
 }
 
 .title {
-    -fx-text-fill: #1565c0;
+    -fx-text-fill: #f0f4f8;
     -fx-font-size: 20px;
     -fx-font-weight: bold;
 }
 
-.info-label {
-    -fx-text-fill: #546e7a;
-}
-
-.status-label {
-    -fx-text-fill: #2e7d32;
-    -fx-font-weight: bold;
+.header-info {
+    -fx-text-fill: #7eb8ff;
+    -fx-font-size: 12px;
 }
 
 .section-title {
-    -fx-text-fill: #b8c5dc;
+    -fx-text-fill: #5c9ded;
     -fx-font-weight: bold;
-}
-
-.map-info-overlay {
-    -fx-background-color: transparent;
-}
-
-.map-guide-label {
-    -fx-background-color: rgba(255, 255, 255, 0.94);
-    -fx-text-fill: #1565c0;
     -fx-font-size: 12px;
-    -fx-font-weight: bold;
-    -fx-padding: 10 14;
-    -fx-background-radius: 8;
-    -fx-border-color: #1976d2;
-    -fx-border-radius: 8;
-    -fx-border-width: 2;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 8, 0, 0, 2);
 }
 
-.map-status-label {
-    -fx-background-color: rgba(255, 255, 255, 0.92);
-    -fx-text-fill: #1b5e20;
+.info-label {
+    -fx-text-fill: #b8c0cc;
     -fx-font-size: 12px;
-    -fx-font-weight: bold;
-    -fx-padding: 8 12;
-    -fx-background-radius: 6;
 }
 
-.map-hint-label {
-    -fx-background-color: rgba(255, 255, 255, 0.88);
-    -fx-text-fill: #455a64;
-    -fx-font-size: 11px;
-    -fx-padding: 6 12;
-    -fx-background-radius: 6;
+.status-panel-label {
+    -fx-text-fill: #81c784;
+    -fx-font-size: 12px;
+    -fx-wrap-text: true;
 }
 
 .hint-label {
-    -fx-text-fill: #ff8a80;
+    -fx-text-fill: #ffb74d;
     -fx-font-size: 11px;
 }
 
-.form-panel, .list-panel, .map-panel {
-    -fx-background-color: #12182a;
+.form-panel, .list-panel {
+    -fx-background-color: #22262f;
+    -fx-border-color: #343a48;
+}
+
+.form-panel {
+    -fx-border-width: 0 1 0 0;
+}
+
+.list-panel {
+    -fx-border-width: 0 0 0 1;
+}
+
+/* Harita alanı yan panellerden biraz daha açık */
+.map-panel {
+    -fx-background-color: #2a3142;
+}
+
+.map-container {
+    -fx-background-color: #2a3142;
+    -fx-border-color: #3d4556;
+    -fx-border-width: 1;
+    -fx-background-radius: 4;
+    -fx-border-radius: 4;
+}
+
+.map-toolbar {
+    -fx-background-color: transparent;
+}
+
+.map-toolbar-label {
+    -fx-text-fill: #c5cdd8;
 }
 
 .label {
-    -fx-text-fill: #c5d0e6;
+    -fx-text-fill: #d0d6de;
 }
 
-.text-field, .combo-box, .list-view {
-    -fx-background-color: #1a2238;
-    -fx-text-fill: #e8edf7;
-    -fx-border-color: #334060;
+.text-field, .combo-box {
+    -fx-background-color: #2c313c;
+    -fx-text-fill: #eef1f5;
+    -fx-prompt-text-fill: #6b7280;
+    -fx-border-color: #454d5c;
     -fx-border-radius: 4;
     -fx-background-radius: 4;
 }
 
-.button {
-    -fx-background-color: #2a3f6b;
-    -fx-text-fill: white;
-    -fx-background-radius: 4;
-    -fx-padding: 8 14;
+.combo-box .list-cell {
+    -fx-background-color: #2c313c;
+    -fx-text-fill: #eef1f5;
 }
 
-.button:hover {
-    -fx-background-color: #3a5490;
-}
-
-.primary-button {
-    -fx-background-color: #1565c0;
-}
-
-.primary-button:hover {
-    -fx-background-color: #1976d2;
+.combo-box-popup .list-view {
+    -fx-background-color: #2c313c;
 }
 
 .list-view {
-    -fx-control-inner-background: #1a2238;
+    -fx-background-color: #2c313c;
+    -fx-control-inner-background: #2c313c;
+    -fx-border-color: #454d5c;
+    -fx-background-radius: 4;
+    -fx-border-radius: 4;
+}
+
+.list-view .list-cell {
+    -fx-background-color: #2c313c;
+    -fx-text-fill: #e2e8f0;
+    -fx-padding: 4 8;
+}
+
+.list-view .list-cell:filled:selected {
+    -fx-background-color: #1e4a7a;
+    -fx-text-fill: white;
+}
+
+.list-view .list-cell:filled:hover {
+    -fx-background-color: #353b48;
+}
+
+.separator .line {
+    -fx-border-color: #3d4452;
+    -fx-background-color: #3d4452;
+}
+
+.button {
+    -fx-background-color: #454d5c;
+    -fx-text-fill: white;
+    -fx-background-radius: 4;
+    -fx-padding: 10 14;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #565f70;
+}
+
+.primary-button {
+    -fx-background-color: #2563eb;
+}
+
+.primary-button:hover {
+    -fx-background-color: #3b82f6;
 }
 
 .slider .track {
-    -fx-background-color: #334060;
+    -fx-background-color: #454d5c;
 }
 
 .slider .thumb {
-    -fx-background-color: #64b5f6;
+    -fx-background-color: #5c9ded;
 }
